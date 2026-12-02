@@ -2,8 +2,8 @@
 # Usage : make ARCH=xtensawin
 MPY_DIR = ../../../micropython
 
-MOD = epd_wave_tuning
-SRC = epd_wave_tuning.c
+MOD = driver_wave_tuning
+SRC = driver_wave_tuning.c
 
 ARCH = xtensawin
 

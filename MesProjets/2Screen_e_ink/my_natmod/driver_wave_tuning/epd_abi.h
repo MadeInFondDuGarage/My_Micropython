@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 
-#define EPD_ABI_VERSION 4
+#define EPD_ABI_VERSION 5
 
 typedef struct
 {
@@ -23,7 +23,6 @@ typedef struct
     uint8_t *(*line_buffer)(void);
     void     (*delay_us)(uint32_t us);
     void     (*push_pixels)(int32_t x, int32_t y, int32_t w, int32_t h, int32_t time_us, int32_t color); // zone, remplissage direct (color: 0 noir, 1 blanc), ecran seulement
-    void     (*set_rotation)(int32_t deg); // 0/90/180/270, la valeur est détenue par le driver et poussée ici
     void    *(*alloc)(uint32_t size, int internal); // internal=1: RAM interne, 0: PSRAM (repli sur l'autre si plein)
     void     (*free)(void *ptr);
     void     (*clean_buffer)(int32_t x, int32_t y, int32_t w, int32_t h, int32_t color,uint8_t *fb);//lancement du netoyage du buffer aussi depuis le drv.
